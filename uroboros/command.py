@@ -118,15 +118,6 @@ class Command(metaclass=abc.ABCMeta):
             )
             cmd.initialize(sub_parser)
 
-    def create_default_parser(self):
-        parser = argparse.ArgumentParser(
-            prog=self.name,
-            description=self.description,
-            parents=[o.get_parser() for o in self.options]
-        )
-        parser.set_defaults(func=self.run)
-        return parser
-
     def add_command(self, command: 'Command') -> 'Command':
         """
         Add sub command to this command.
