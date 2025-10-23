@@ -212,5 +212,3 @@ class Command(metaclass=abc.ABCMeta):
         initialized = False
         if self._parser is not None:
             initialized = True
-        if not initialized:
-            raise errors.CommandNotRegisteredError(self.name)
