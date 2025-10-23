@@ -133,7 +133,6 @@ class Command(metaclass=abc.ABCMeta):
         :param command: An instance of `uroboros.command.Command`
         :return: None
         """
-        command_id = id(command)
         if command_id in self._parent_ids or \
                 command_id in self._sub_command_ids:
             raise errors.CommandDuplicateError(command, self)
