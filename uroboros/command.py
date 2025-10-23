@@ -127,20 +127,28 @@ class Command(metaclass=abc.ABCMeta):
         parser.set_defaults(func=self.run)
         return parser
 
-    def add_command(self, command: 'Command') -> 'Command':
+    def add_command(self, command: 'Command') ->'Command':
         """
         Add sub command to this command.
         :param command: An instance of `uroboros.command.Command`
         :return: None
         """
-        command_id = id(command)
-        if command_id in self._parent_ids or \
-                command_id in self._sub_command_ids:
-            raise errors.CommandDuplicateError(command, self)
-        command.register_parent(self._parent_ids)
-        command.increment_nest(self._layer)
+        # Check for circular reference
+        if id(command) in self._parent_ids:
+            raise errors.CommandNotRegisteredError(
+                f"Circular reference detected: {command.name}"
+            )
+    
+        # Add to sub commands
         self.sub_commands.append(command)
-        return self
+    
+        # Register parent IDs to prevent circular references
+        command.register_parent(self._parent_ids)
+    
+        # Set the correct nesting level
+        command.increment_nest(self._layer)
+    
+        return command
 
     @property
     def _sub_command_ids(self) -> 'Set[int]':
