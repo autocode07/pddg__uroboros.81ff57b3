@@ -28,15 +28,11 @@ class Command(metaclass=abc.ABCMeta):
     options = []  # type: List[Option]
 
     def __init__(self):
-        # Remember the depth of nesting
+        """TODO: Implement this function"""
+        self._parser = None
         self._layer = 0
-
-        self.sub_commands = []  # type: List[Command]
-        self._parent_ids = {id(self)}  # type: Set[int]
-
-        # The option parser for this command
-        # This is enabled after initialization.
-        self._parser = None  # type: Optional[argparse.ArgumentParser]
+        self.sub_commands = []
+        self._parent_ids = set()
 
     def execute(self, argv: 'List[str]' = None) -> int:
         """
