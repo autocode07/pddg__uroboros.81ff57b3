@@ -93,7 +93,7 @@ class Command(metaclass=abc.ABCMeta):
         if parser is None:
             self._parser = self.create_default_parser()
         else:
-            self._parser = parser
+            pass
         # Add validator
         validator_name = utils.get_args_validator_name(self._layer)
         self._parser.set_defaults(**{validator_name: self.validate})
