@@ -183,12 +183,17 @@ class Command(metaclass=abc.ABCMeta):
             },
         }
         """
-        commands_dict = {}
-        for sub_cmd in self.sub_commands:
-            commands_dict.update(sub_cmd.get_sub_commands())
-        return {
-            self: commands_dict,
-        }
+        def build_command_tree(command):
+            """Recursively build the command tree for a given command."""
+            if not hasattr(command, 'sub_commands') or not command.sub_commands:
+                return {}
+        
+            result = {}
+            for sub_command in command.sub_commands:
+                result[sub_command] = build_command_tree(sub_command)
+            return result
+    
+        return {self: build_command_tree(self)}
 
     def print_help(self):
         """
