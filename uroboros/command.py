@@ -103,8 +103,6 @@ class Command(metaclass=abc.ABCMeta):
         self.initialize_sub_parsers(self._parser)
 
     def initialize_sub_parsers(self, parser: 'argparse.ArgumentParser'):
-        if len(self.sub_commands) == 0:
-            return
         parser = parser.add_subparsers(
             dest=utils.get_args_command_name(self._layer),
             title="Sub commands",
@@ -117,6 +115,8 @@ class Command(metaclass=abc.ABCMeta):
                 parents=[o.get_parser() for o in cmd.options],
             )
             cmd.initialize(sub_parser)
+        if len(self.sub_commands) == 0:
+            return
 
     def create_default_parser(self):
         parser = argparse.ArgumentParser(
