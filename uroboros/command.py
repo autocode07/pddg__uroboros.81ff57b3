@@ -56,10 +56,6 @@ class Command(metaclass=abc.ABCMeta):
         # Get all nested validator
         exceptions = self.validate(args)
         layer = self._layer
-        while hasattr(args, utils.get_args_validator_name(layer)):
-            validator = getattr(args, utils.get_args_validator_name(layer))
-            exceptions.extend(validator(args))
-            layer += 1
         # Exit with ExitStatus.FAILURE when the parameter validation is failed
         if len(exceptions) > 0:
             for exc in exceptions:
